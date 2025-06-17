@@ -1,8 +1,18 @@
+import { Route, Routes } from "react-router-dom";
+import MainLayout from "./components/layout/MainLayout";
+import { routes } from "./routes";
+import { Favouritepage } from './components/pages/favouritepage';
+
 function App() {
   return (
-    <>
-      <h1 className="text-3xl text-red-300">let's get started</h1>
-    </>
+    <MainLayout>
+      <Routes>
+        {routes.map((route) => (
+          <Route key={route.path} path={route.path} element={route.element} />
+        ))}
+        <Route path="/favorites" element={<Favouritepage />} />
+      </Routes>
+    </MainLayout>
   );
 }
 
